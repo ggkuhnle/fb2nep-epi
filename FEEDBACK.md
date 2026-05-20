@@ -1,4 +1,48 @@
-General comments:
+## Student survey — 2525SEM2 (evasys, May 2026)
+
+n=10 responses, 25 enrolled (40 % response rate)
+
+### Quantitative scores (5 = Definitely Agree, 1 = Definitely Disagree)
+
+| Item | Mean | Median |
+|---|---|---|
+| Relevance to programme | 4.8 | 5 |
+| Workload manageable | 4.6 | 5 |
+| Assessments contributed to knowledge/skills | 4.4 | 5 |
+| Understood assessment requirements | 4.3 | 4.5 |
+| Diverse range of perspectives | 4.2 | 5 |
+| Received useful feedback | 4.1 | 4.5 |
+| Module engaging | 3.9 | 4 |
+| Module well organised | 4.0 | 4 |
+| Staff good at explaining things | 3.7 | 4 |
+| Teaching methods suited different learning styles | 3.3 | 4 |
+| **Blackboard resources supported learning** | **3.2** | **3.5** |
+
+### Qualitative themes
+
+**Valued:**
+- Lecturer engagement and helpfulness
+- Yuja recordings of all lectures — described as "VERY helpful" for the assignment
+- Coding element initially daunting but ultimately worthwhile
+- Public health content and cross-module connections (links with Orla's module noted)
+- Assignment developed transferable skills (data analysis, presenting) useful for placement and final year
+
+**Improvement suggestions:**
+- Jupyter notebooks lack visual structure — "big blocks of text", no slides or images; students struggled to navigate and engage
+- Assessment brief was not on Blackboard 13 days before the deadline — one student had to contact the convenor to get information; this is a significant organisation complaint
+- Weekly materials did not align with the teaching schedule (e.g. 1.08 covered in week 5 but no week 6 material visible without the GitHub link)
+- Notebook links were hard to find in Blackboard learning materials
+- Concepts explained too quickly; more thorough explanations requested
+- More contact hours desired; content felt rushed
+
+### Actions for 2026/27
+- Post assessment briefs on Blackboard at the start of term
+- Improve Blackboard structure: ensure notebooks are directly linked week by week
+- Add more visual elements (diagrams, graphics) to notebooks — see also general comments below
+
+---
+
+## Tutor/reviewer notes
 
 - More graphics to illustrate concepts, e.g. data transformation
 - Better explanation of regression
