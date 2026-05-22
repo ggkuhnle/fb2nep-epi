@@ -39,7 +39,10 @@
       "Bash(source venv/bin/activate)",
       "Bash(cp assessment/rubric_assessment_1.qmd /tmp/rubric_assessment_1.qmd)",
       "Bash(mv /tmp/rubric_assessment_1.pdf /Users/gunter/Documents/fb2nep-epi/assessment/)",
-      "Bash(make rubric *)"
+      "Bash(make rubric *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "NotebookEdit"
     ]
   }
 }

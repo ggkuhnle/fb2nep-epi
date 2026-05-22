@@ -38,7 +38,7 @@ Answer each question in **no more than 100 words** unless stated otherwise (this
 
 1.  What is the most appropriate method to estimate SSB intake in a population study, and why?
 2.  Explain one type of censoring that can occur in epidemiological studies.
-3.  Draw a directed acyclic graph (DAG) illustrating how SSB intake could affect CVD risk.
+3.  The following relationships have been reported in epidemiological research: (1) higher SSB intake is associated with increased BMI; (2) higher BMI is associated with greater CVD risk; (3) low socioeconomic status (SES) is independently associated with both higher SSB intake and greater CVD risk; (4) smoking is associated with CVD risk and is more prevalent in lower SES groups; (5) higher SSB intake also has a direct positive association with CVD risk that does not operate through BMI. Using this information, draw a directed acyclic graph (DAG) showing the causal relationships between SSB intake, CVD risk, BMI, SES, and smoking. Label each variable clearly and indicate the direction (positive or negative) of each arrow.
 4.  Identify **one** confounder in this relationship and explain your choice using causal reasoning.
 
 ------------------------------------------------------------------------
@@ -72,8 +72,8 @@ The questions below correspond exactly to those embedded in the notebook.
 
 -   **B1:** Create a Table 1 comparing obese and non-obese participants and provide a short epidemiological commentary.
 -   **B2:** Describe the distributions of key variables and justify any transformations or categorisations.
--   **B3:** Fit and interpret a regression model relating SSB intake, obesity, and CVD risk.
--   **B4:** Use your DAG to justify the adjustment strategy and identify any variables that should not be adjusted for.
+-   **B3:** Produce Kaplan-Meier survival curves by SSB intake group and fit a Cox proportional hazards model. Interpret the hazard ratios for SSB intake, obesity, age, and sex, and discuss whether SES and smoking confound the association between SSB intake and CVD risk.
+-   **B4:** Use your DAG to justify the adjustment strategy in the Cox model and identify any variables that should not be adjusted for.
 
 Optional bonus marks are available as described in the notebook.
 
