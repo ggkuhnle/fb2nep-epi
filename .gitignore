@@ -35,3 +35,5 @@ notebooks/fb2nep-epi/
 CLAUDE.md
 
 assessment/rubric_assessment_1.qmd
+
+.claude/settings.local.json
