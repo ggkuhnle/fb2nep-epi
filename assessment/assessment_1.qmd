@@ -53,7 +53,7 @@ You will use the provided assignment notebook to generate and analyse a **person
 
 -   The dataset is generated from your student ID: you type your ID into the notebook once and always get the same dataset.
 -   The notebook also derives a short **population name** from your ID. Write it down and include it in your document so that your dataset can be checked.
--   Until the release date (60 days before the submission deadline) the notebook runs in *preview mode*, which deliberately changes the data between runs. Only start your analysis once the notebook shows the green *FINAL MODE* banner.
+-   The submission deadline is given in the module descriptor. If the notebook shows a red *preview mode* banner, the data are deliberately changed between runs: only start your analysis once the notebook shows the green *FINAL MODE* banner.
 
 ### Assignment notebook
 
