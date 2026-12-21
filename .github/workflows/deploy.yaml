@@ -29,6 +29,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Check that the dataset and notebooks run
+        run: |
+          pip install nbclient nbformat ipykernel
+          python scripts/validate_dataset.py
+          python scripts/run_notebooks.py
+
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
