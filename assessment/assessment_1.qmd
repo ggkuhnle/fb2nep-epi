@@ -51,9 +51,9 @@ You will use the provided assignment notebook to generate and analyse a **person
 
 **Important:**
 
--   The dataset is generated dynamically using your student ID.
--   Dataset generation is not reproducible across separate sessions unless completed in one continuous run.
--   You must therefore generate and analyse the dataset **in a single session** - but you can repeat this session as often as you like.
+-   The dataset is generated from your student ID: you type your ID into the notebook once and always get the same dataset.
+-   The notebook also derives a short **population name** from your ID. Write it down and include it in your document so that your dataset can be checked.
+-   Until the release date (60 days before the submission deadline) the notebook runs in *preview mode*, which deliberately changes the data between runs. Only start your analysis once the notebook shows the green *FINAL MODE* banner.
 
 ### Assignment notebook
 
