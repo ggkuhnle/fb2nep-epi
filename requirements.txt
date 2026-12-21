@@ -9,3 +9,7 @@ openpyxl
 jinja2
 numpyro>=0.15
 jax>=0.4
+scipy
+scikit-learn
+lifelines
+plotly
