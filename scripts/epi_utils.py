@@ -668,7 +668,7 @@ EXERCISE_CONDITIONS = [
     {
         'name': 'Moderate depression',
         'description': 'Feels sad and has lost interest in usual activities. Has difficulty sleeping and concentrating.',
-        'gbd_weight': 0.145
+        'gbd_weight': 0.396
     },
     {
         'name': 'Severe low back pain',
@@ -691,7 +691,7 @@ EXERCISE_CONDITIONS = [
         'gbd_weight': 0.015
     },
     {
-        'name': 'Obesity (BMI ≥ 40)',
+        'name': 'Obesity (BMI ≥ 40) – illustrative, not a GBD weight',
         'description': 'Has significant excess weight causing difficulty with physical activities and daily tasks.',
         'gbd_weight': 0.086
     }

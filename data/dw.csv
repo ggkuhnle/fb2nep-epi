@@ -21,7 +21,7 @@ Iron deficiency,0.004,Nutritional deficiency
 Ischaemic Heart Disease,0.072,Cardiovascular
 Migraine,0.441,Neurological
 Myocardial infarction (acute),0.432,Cardiovascular
-"Obesity (class III, BMI >= 40)",0.086,Metabolic
+"Obesity (class III, BMI >= 40)",0.086,Metabolic (illustrative; not a GBD health state)
 "Spinal cord injury (below neck, untreated)",0.589,Injury
 Type 2 diabetes (with diabetic foot),0.133,Metabolic
 Type 2 diabetes (without complications),0.015,Metabolic
