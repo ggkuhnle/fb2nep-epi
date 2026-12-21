@@ -2,7 +2,7 @@ condition,disability_weight,category
 ADHD,0.045,Mental health
 Anaemia (mild),0.004,Nutritional deficiency
 Anaemia (moderate),0.052,Nutritional deficiency
-Aneamia (severe),0.149,Nutritional deficiency
+Anaemia (severe),0.149,Nutritional deficiency
 Anxiety (moderate),0.133,Mental health
 Autism,0.262,Mental health
 Back pain (severe),0.325,Musculoskeletal

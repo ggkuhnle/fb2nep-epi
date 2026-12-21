@@ -12,6 +12,9 @@ Author: University of Reading, Nutrition and Food Science
 """
 
 import numpy as np
+
+# np.trapz was renamed to np.trapezoid in NumPy 2.0 (and removed later): support both.
+_trapezoid = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 import pandas as pd
 from pathlib import Path
 
@@ -396,18 +399,16 @@ def calculate_dalys_averted(spend_millions, intervention):
     base_cost = intervention['base_cost_per_daly']
     alpha = intervention['diminishing_factor']
     
-    # Integrate in £0.1M increments
-    increments = np.arange(0.1, spend_millions + 0.1, 0.1)
-    total_dalys = 0
-    
-    for x in increments:
-        # Cost per DALY at this level of spend
-        marginal_cost = base_cost * (x ** (alpha - 1))
-        # DALYs from this £0.1M increment
-        dalys_increment = (0.1 * 1_000_000) / marginal_cost
-        total_dalys += dalys_increment
-    
-    return total_dalys
+    # Integrate in £0.1M increments. The last increment is shortened so that the total
+    # spend is exactly spend_millions (the earlier version could overshoot by up to £0.1M,
+    # and gave a full increment even for spends smaller than £0.1M).
+    # (A closed form is not used because for diminishing_factor >= 2 the integral from 0 diverges.)
+    step = 0.1
+    starts = np.arange(0.0, spend_millions, step)
+    widths = np.minimum(step, spend_millions - starts)
+    x_eval = np.maximum(starts + widths, step)       # cost per DALY evaluated at the end of each increment
+    marginal_cost = base_cost * (x_eval ** (alpha - 1))
+    return float(np.sum(widths * 1_000_000 / marginal_cost))
 
 
 def calculate_marginal_cost_per_daly(spend_millions, intervention):
@@ -754,7 +755,10 @@ def print_strategy_comparison(strategies=None, interventions=None):
 # HEALTH INEQUALITY FUNCTIONS
 # =============================================================================
 
-def calculate_sii(data, outcome_col, pop_share_col='population_share'):
+# NOTE: the three *_df functions below take a data frame with a population-share column.
+# The quintile-based versions (calculate_sii, calculate_rii, calculate_concentration_index)
+# are defined further down and take plain arrays.
+def calculate_sii_df(data, outcome_col, pop_share_col='population_share'):
     """
     Calculate Slope Index of Inequality.
     
@@ -794,7 +798,7 @@ def calculate_sii(data, outcome_col, pop_share_col='population_share'):
     }
 
 
-def calculate_rii(data, outcome_col, pop_share_col='population_share'):
+def calculate_rii_df(data, outcome_col, pop_share_col='population_share'):
     """
     Calculate Relative Index of Inequality.
     
@@ -814,12 +818,12 @@ def calculate_rii(data, outcome_col, pop_share_col='population_share'):
     float
         Relative Index of Inequality
     """
-    sii_result = calculate_sii(data, outcome_col, pop_share_col)
+    sii_result = calculate_sii_df(data, outcome_col, pop_share_col)
     mean_outcome = data[outcome_col].mean()
     return sii_result['sii'] / mean_outcome
 
 
-def calculate_concentration_index(data, outcome_col, pop_share_col='population_share'):
+def calculate_concentration_index_df(data, outcome_col, pop_share_col='population_share'):
     """
     Calculate the Concentration Index for health inequality.
     
@@ -848,7 +852,7 @@ def calculate_concentration_index(data, outcome_col, pop_share_col='population_s
     cum_pop = np.concatenate([[0], data['cum_pop'].values])
     cum_outcome = np.concatenate([[0], data['cum_outcome'].values])
     
-    area = np.trapz(cum_outcome, cum_pop)
+    area = _trapezoid(cum_outcome, cum_pop)
     ci = 1 - 2 * area
     
     return ci
@@ -901,7 +905,7 @@ def plot_concentration_curve(data, outcome_col, pop_share_col='population_share'
     ax.set_ylim(0, 1)
     ax.set_aspect('equal')
     
-    area = np.trapz(cum_outcome, cum_pop)
+    area = _trapezoid(cum_outcome, cum_pop)
     ci = 1 - 2 * area
     
     return ci
