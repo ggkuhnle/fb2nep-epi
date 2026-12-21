@@ -1,5 +1,13 @@
 project:
   type: website
+  # Render only student-facing pages; internal notes (FEEDBACK, PLAN, SKILL, README) stay out of the site.
+  render:
+    - index.qmd
+    - assessment/*.qmd
+    - assessment/*.ipynb
+    - howto_sandbox/*.qmd
+    - howto_sandbox/*.ipynb
+    - notebooks/*.ipynb
   # If you prefer local /docs deploy instead of Actions, uncomment:
   # output-dir: docs
 
@@ -29,18 +37,11 @@ website:
           - howto_sandbox/index.qmd
 
   page-footer:
-    left: "© University of Reading 2025 · Licensed <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
+    left: "© University of Reading 2025–2026 · Licensed <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     right: "Built with Quarto"
 
 format:
   html:
-    include-in-header:
-      - text: |
-          <img src="https://kuhnle.co.uk/pixel.png"
-               width="1"
-               height="1"
-               style="display:none"
-               alt="">
     theme: cosmo
     toc: true
     toc-depth: 3
@@ -54,7 +55,6 @@ execute:
   eval: false
 
 resources:
-  - slides/**
   - data/**
   - metadata/**
   - assessment/**

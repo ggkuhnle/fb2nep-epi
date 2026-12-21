@@ -22,12 +22,12 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13'  # Match notebook kernel (Python 3.13)
+          python-version: '3.11'  # numpy<2 pin has no wheels for 3.13; keep in step with runtime.txt
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt  # Install pandas, numpy, scikit-learn, matplotlib, jupyter, lifelines
+          pip install -r requirements.txt
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

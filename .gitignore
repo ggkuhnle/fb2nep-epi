@@ -4,36 +4,32 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 
-_site
-
+# Quarto
+_site/
+/.quarto/
+_freeze/
+docs/
 
 # Data outputs
-#/data/synthetic/*.csv
 /data/synthetic/*.parquet
 /data/private
 
-# Lectures
+# Lectures (symlink to a private folder)
 lectures
-
 
 # OS/editor
 .DS_Store
 .vscode/
 
-/.quarto/
-docs/
-_site/
-.quarto/
-_freeze/
-.ipynb_checkpoints/
-
+# Local / internal files that must not be published
 sbp_*
 *.stan.exe
 notebooks/fb2nep-epi/
-
 .claude
 CLAUDE.md
-
+FEEDBACK.md
+PLAN_2026-27.md
+SKILL.md
 assessment/rubric_assessment_1.qmd
 
-.claude/settings.local.json
+**/*.quarto_ipynb
