@@ -25,7 +25,7 @@
 - **Energy**: log‑normal around 1900 kcal, scaled by PA/sex.  
 - **Diet**: FV, red meat, SSB, fibre, salt depend on IMD, SES, energy.  
 - **Biomarkers**: plasma vitC saturates with FV; urinary Na tracks salt.  
-- **SBP**: non‑linear in age plus salt, BMI, smoking, PA.  
+- **SBP**: non‑linear in age plus salt, BMI, smoking, PA; mean about 134 mmHg, about 31% with SBP ≥ 140 (recalibrated Dec 2026; earlier versions had a mean of 164 mmHg).  
 
 ## Outcomes and dates
 - **CVD**: age, BMI (U‑shape), smoking, sex, IMD, SES, salt, SBP, alcohol J‑shape, FHx CVD. Target 10–15%.  
@@ -33,14 +33,17 @@
 - Event dates: baseline + simulated time for incidents.
 
 ## Missingness
-- **MCAR:** ~2–3%.  
-- **MAR:** +5–8% tied to IMD/age.  
+- **Structural (by design):** `menopausal_status` is `NA` for all men, and `CVD_date`/`Cancer_date` are blank without an event. These are "not applicable", not "unknown", and are used in the worksheets to show how a variable that is missing for a whole group silently removes those people from a regression.  
+- **MCAR:** ~5% on selected variables.  
+- **MAR:** +3–8% tied to IMD (quintiles 1–2, most deprived; includes `smoking_status`) and age ≥ 75.  
 - **MNAR (tiny):** alcohol→alcohol missing; high BMI→BMI missing.
 
 ## Validation targets
 - Corr(FV, vitC) > 0.45.  
 - Corr(salt, urinary Na) > 0.55.  
-- SBP vs age Spearman ρ > 0.35.  
+- SBP vs age Spearman ρ > 0.35; mean SBP 122–140 mmHg; hypertension (SBP ≥ 140) 20–45%.  
+- Salt raises SBP; current smokers and high red-meat intake have more CVD / cancer; `smoking_status` missing more often in IMD 1–2.  
+- Unique ids, expected category levels, events within follow-up.  
 - SES/IMD diet gradients as expected.  
 - CVD incidence 10–15%; Cancer 8–12%.  
 - Red meat higher in cancer cases.  

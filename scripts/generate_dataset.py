@@ -193,7 +193,7 @@ SSB = rng.lognormal(mean=mu_ssb, sigma=sigma_ssb)
 
 FV   = np.clip(FV,   0, 1500)
 RED  = np.clip(RED,  0, 500)
-SSB  = np.clip(SSB,  0, 2500)
+SSB  = np.clip(SSB,  0, 2000)
 FIB  = np.clip(FIB,  0, 100)
 SALT = np.clip(SALT, 2, 20)
 
@@ -222,7 +222,7 @@ urNa = rng.normal(urNa_mean, 25)
 urNa = np.clip(urNa, 10, 250)
 
 # SBP: quadratic in age + salt + BMI + smoking - high PA
-SBP = (95 + 0.7*age + 0.03*((age-60)**2)
+SBP = (65 + 0.7*age + 0.03*((age-60)**2)
        - 1.5*(PA=="high").astype(float)
        + 1.5*SALT + 0.5*BMI + 4*(smoking=="current").astype(float)
        + rng.normal(0,10,N))
@@ -230,7 +230,7 @@ SBP = (95 + 0.7*age + 0.03*((age-60)**2)
 sbp_sex_adj = np.where(
     (sex == "F") & (menopausal_status == "pre"),  -5.0,
     np.where((sex == "F") & (menopausal_status == "peri"), -2.0,
-    np.where((sex == "F") & (menopausal_status == "post"),  1.5, 0.0))
+    np.where((sex == "F") & (menopausal_status == "post"),  0.0, 0.0))
 )
 SBP = np.clip(SBP + sbp_sex_adj, 80, 220)
 
@@ -246,7 +246,8 @@ follow_up_years = rng.uniform(5.0, 10.0, size=N)
 male     = (sex == "M").astype(float)
 ses_low  = (SES == "C2DE").astype(float)
 imd_term = (imd_inv - 3) / 2.0
-alc_j    = np.maximum(0, alcohol - 8) * 0.02  # penalty beyond ~8 units/wk
+# J-shape on the log-hazard: slight protection at light intake (1-8 units/wk), rising risk beyond 8
+alc_j    = np.maximum(0, alcohol - 8) * 0.02 - 0.10*((alcohol > 0) & (alcohol <= 8))
 smk_fmr  = (smoking == "former").astype(float)
 pa_cvd   = np.array([{"low": 0.20, "moderate": 0.0, "high": -0.15}[p] for p in PA])
 
@@ -264,7 +265,7 @@ lin_cvd = (
     + 0.002*SALT
     + 0.018*SBP
     - 0.0005*FV
-    + 0.015*alc_j
+    + 1.0*alc_j                                 # +0.02 log-HR per unit above 8 units/wk
     + 0.35*fhx_cvd
 )
 b0_cvd = calibrate_intercept(lin_cvd, follow_up_years, target=0.12)
@@ -284,7 +285,7 @@ lin_ca = (
     + 0.15*ses_low
     + 0.05*male
     + 0.35*fhx_cancer
-    + 0.0025*red_excess * ses_low                        # +0.10 per +100 g/d above 50
+    + 0.001*red_excess                                   # +0.10 log-HR per +100 g/d above 50 (all participants)
 )
 b0_ca = calibrate_intercept(lin_ca, follow_up_years, target=0.10)
 logh_ca = b0_ca + lin_ca
@@ -350,8 +351,8 @@ for c in ["urinary_sodium_mmol_L","salt_g_d","SBP"]:
     m = (rng.random(N) < (0.05 + 0.04*((age >= 75).astype(float))))
     df.loc[m, c] = np.nan
 
-# MAR: smoking_status missing more often in low-SES participants
-m = (rng.random(N) < (0.03 + 0.05*((IMD >= 4).astype(float))))
+# MAR: smoking_status missing more often in the most deprived participants (IMD quintile 1-2)
+m = (rng.random(N) < (0.03 + 0.05*((IMD <= 2).astype(float))))
 df.loc[m, "smoking_status"] = np.nan
 
 # MNAR: BMI more likely missing when BMI is high (reluctance to be weighed)
@@ -365,7 +366,8 @@ df.loc[m, "alcohol_units_wk"] = np.nan
 # -----------------------
 # 9) Write to disk
 # -----------------------
-out_dir = os.path.join("data","synthetic")
+# Write relative to the repository root, whatever the current working directory is
+out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "synthetic")
 os.makedirs(out_dir, exist_ok=True)
 out_path = os.path.join(out_dir, "fb2nep.csv")
 df.to_csv(out_path, index=False)

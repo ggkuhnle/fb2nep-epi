@@ -4,13 +4,15 @@ Quick validations for fb2nep synthetic cohort (N≈25,000).
 - Ranges & missingness
 - Key correlations & gradients
 - Incidence proportions & event-date logic
+- Clinical plausibility (SBP level, hypertension prevalence), identifiers, categories
+- Built-in causal effects that the teaching notebooks rely on
 """
 from __future__ import annotations
 import os, sys, math
 import pandas as pd
 import numpy as np
 
-PATH = os.path.join("data", "synthetic", "fb2nep.csv")
+PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "synthetic", "fb2nep.csv")
 if not os.path.exists(PATH):
     sys.exit(f"Not found: {PATH}. Run scripts/generate_dataset.py first.")
 
@@ -92,6 +94,44 @@ def check_dates(flag_col, date_col):
     assert ( (f==0) <= (d=="") ).mean() > 0.98, f"{date_col}: >2% of incident=0 rows have a date"
 check_dates("CVD_incident","CVD_date")
 check_dates("Cancer_incident","Cancer_date")
+
+# --- Identifiers and categories ---
+assert df["id"].is_unique, "id must be unique"
+assert set(df["sex"].dropna().unique()) <= {"F", "M"}, "unexpected sex levels"
+assert set(df["smoking_status"].dropna().unique()) <= {"never", "former", "current"}, "unexpected smoking levels"
+assert set(df["physical_activity"].dropna().unique()) <= {"low", "moderate", "high"}, "unexpected PA levels"
+assert set(df["IMD_quintile"].dropna().unique()) <= {1, 2, 3, 4, 5}, "unexpected IMD levels"
+# Men have menopausal_status 'NA' by design (read_csv turns it into NaN): this is a teaching example
+# about structural missingness, so it must stay.
+men = df["sex"] == "M"
+assert df.loc[men, "menopausal_status"].isna().all(), "men should have menopausal_status NA (by design)"
+assert df.loc[~men, "menopausal_status"].notna().mean() > 0.99, "women should have a menopausal status"
+
+# --- Clinical plausibility (a general cohort aged 40+) ---
+sbp = df["SBP"].dropna()
+assert 122 <= sbp.mean() <= 140, f"Mean SBP {sbp.mean():.1f} mmHg implausible for a general cohort"
+htn = (sbp >= 140).mean()
+assert 0.20 <= htn <= 0.45, f"Hypertension prevalence {htn:.2f} outside 20-45%"
+
+# --- Follow-up / event-date consistency ---
+for flag, dcol in (("CVD_incident", "CVD_date"), ("Cancer_incident", "Cancer_date")):
+    ev = df[df[flag] == 1]
+    t = (pd.to_datetime(ev[dcol]) - pd.to_datetime(ev["baseline_date"])).dt.days / 365.25
+    assert (t > -0.01).all(), f"{dcol}: event before baseline"
+    assert (t <= ev["follow_up_years"] + 0.02).all(), f"{dcol}: event after end of follow-up"
+
+# --- Built-in causal effects (teaching ground truth) ---
+def slope(x, y):
+    d = df[[x, y]].dropna()
+    return np.polyfit(d[x], d[y], 1)[0]
+assert slope("salt_g_d", "SBP") > 0.5, "salt should raise SBP"
+cvd_by_smk = df.groupby("smoking_status")["CVD_incident"].mean()
+assert cvd_by_smk["current"] > cvd_by_smk["never"], "current smokers should have more CVD than never smokers"
+ca_by_red = df.assign(high=df["red_meat_g_d"] > 100).groupby("high")["Cancer_incident"].mean()
+assert ca_by_red[True] > ca_by_red[False], "high red meat should raise cancer incidence"
+# smoking_status missingness is MAR on deprivation (more missing in IMD 1-2)
+miss = df["smoking_status"].isna().groupby(df["IMD_quintile"].isin([1, 2])).mean()
+assert miss[True] > miss[False], "smoking_status should be missing more often in IMD 1-2"
 
 print("Validation OK.")
 
