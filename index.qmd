@@ -85,13 +85,26 @@ They show you how to open notebooks, run code safely, and try things out without
 
 ---
 
-### 1.08 - Regression and modelling (Part 1)
+### 1.08a - Regression modelling: core concepts
 
-<a href="https://colab.research.google.com/github/ggkuhnle/fb2nep-epi/blob/main/notebooks/1.08_regression_modelling_01.ipynb" target="_blank">
-  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open 1.08 in Colab">
+Starts with a short look at confounding and causal diagrams (DAGs), then covers the three basic questions (continuous, binary and time-to-event outcomes) with linear, logistic and Cox regression, followed by assumptions and diagnostics.
+
+<a href="https://colab.research.google.com/github/ggkuhnle/fb2nep-epi/blob/main/notebooks/1.08a_regression_basic.ipynb" target="_blank">
+  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open 1.08a in Colab">
 </a>
-<a href="https://mybinder.org/v2/gh/ggkuhnle/fb2nep-epi/main?filepath=notebooks/1.08_regression_modelling_01.ipynb" target="_blank">
-  <img src="https://mybinder.org/badge_logo.svg" alt="Open in Binder (no login required)">
+<a href="https://mybinder.org/v2/gh/ggkuhnle/fb2nep-epi/main?filepath=notebooks/1.08a_regression_basic.ipynb" target="_blank">
+  <img src="https://mybinder.org/badge_logo.svg" alt="Open 1.08a in Binder (no login required)">
+</a>
+
+### 1.08b - Regression modelling: advanced topics (optional)
+
+Non-linear models (polynomials and splines), checking the proportional hazards assumption, LASSO, and why prediction and causal inference need different models.
+
+<a href="https://colab.research.google.com/github/ggkuhnle/fb2nep-epi/blob/main/notebooks/1.08b_regression_advanced.ipynb" target="_blank">
+  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open 1.08b in Colab">
+</a>
+<a href="https://mybinder.org/v2/gh/ggkuhnle/fb2nep-epi/main?filepath=notebooks/1.08b_regression_advanced.ipynb" target="_blank">
+  <img src="https://mybinder.org/badge_logo.svg" alt="Open 1.08b in Binder (no login required)">
 </a>
 
 ---
@@ -127,6 +140,17 @@ Four worked examples with DAGs and synthetic data — showing clearly how age, s
 </a>
 <a href="https://mybinder.org/v2/gh/ggkuhnle/fb2nep-epi/main?filepath=notebooks/1.10_missing_data_and_sensitivity.ipynb" target="_blank">
   <img src="https://mybinder.org/badge_logo.svg" alt="Open in Binder (no login required)">
+</a>
+
+### 1.10b - Bayesian imputation (optional)
+
+A short extension of 1.10: treating missing values as unknown quantities with a probability distribution.
+
+<a href="https://colab.research.google.com/github/ggkuhnle/fb2nep-epi/blob/main/notebooks/1.10b_missing_data_bayesian.ipynb" target="_blank">
+  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open 1.10b in Colab">
+</a>
+<a href="https://mybinder.org/v2/gh/ggkuhnle/fb2nep-epi/main?filepath=notebooks/1.10b_missing_data_bayesian.ipynb" target="_blank">
+  <img src="https://mybinder.org/badge_logo.svg" alt="Open 1.10b in Binder (no login required)">
 </a>
 
 ---
