@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 # Stats & modelling (install if missing)
 import scipy.stats as stats
 import statsmodels.api as sm
-import statsmodels.formula_api as smf
+import statsmodels.formula.api as smf
 ```
 
 If a library is missing in Colab:
